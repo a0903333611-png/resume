@@ -1183,6 +1183,86 @@
         border-top: 1px solid #e5e7eb !important;
       }
     }
+    /* Projects Showcase (專案成果展示) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      margin-top: 8px;
+    }
+
+    .project-showcase-card {
+      background: rgba(15, 15, 20, 0.85);
+      border: 1px solid var(--border-orange);
+      border-radius: 20px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .project-showcase-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--orange-primary);
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(255, 107, 0, 0.18);
+    }
+
+    .project-num-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--orange-amber);
+      background: rgba(255, 107, 0, 0.14);
+      border: 1px solid rgba(255, 107, 0, 0.35);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .project-showcase-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-top: 4px;
+    }
+
+    .project-showcase-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .project-showcase-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .project-showcase-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 980px;
+      background: linear-gradient(135deg, var(--orange-primary), var(--orange-deep));
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 4px 16px rgba(255, 107, 0, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 4px;
+    }
+
+    .project-showcase-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(255, 107, 0, 0.55);
+    }
   </style>
 </head>
 <body>
@@ -1210,6 +1290,7 @@
         <li><a href="#experience" class="nav-pill" data-target="experience">工作經歷</a></li>
         <li><a href="#skills" class="nav-pill" data-target="skills">專業技能</a></li>
         <li><a href="#education" class="nav-pill" data-target="education">學歷背景</a></li>
+        <li><a href="#projects" class="nav-pill" data-target="projects">專案成果</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -1686,6 +1767,58 @@
           <span class="floating-skill-pill">給排水配管基礎</span>
           <span class="floating-skill-pill">電工用電安全法規</span>
         </div>
+      </div>
+    </section>
+
+    <!-- Projects Showcase (專案成果展示) -->
+    <section class="floating-card" id="projects">
+      <h2 class="section-float-title">
+        <span class="title-orange-dot"></span>
+        專案成果展示
+        <span class="section-subtitle">Projects Showcase</span>
+      </h2>
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="project-showcase-card">
+          <div>
+            <span class="project-num-badge">專案一 · 工程實務</span>
+            <h3 class="project-showcase-title">榮信現場工程與水電機電前瞻分析</h3>
+            <p class="project-showcase-desc">
+              結合高空作業車安全操作、現場水電配管與上銀精密品檢經驗，並運用互動式粒子流場與區塊鏈履歷節點展示現代水電機電產業數位轉型。
+            </p>
+          </div>
+          <div>
+            <div class="project-showcase-tags">
+              <span class="floating-skill-pill">高空作業安全</span>
+              <span class="floating-skill-pill">水電配管</span>
+              <span class="floating-skill-pill">Canvas 互動視覺</span>
+            </div>
+            <a href="#industry" class="project-showcase-btn" style="margin-top: 14px;">
+              ⚡ 查看產業分析與現場實務
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="project-showcase-card">
+          <div>
+            <span class="project-num-badge">專案二 · 商業財務儀表板</span>
+            <h3 class="project-showcase-title">【水電工程行】損益兩平與經營決策儀表板</h3>
+            <p class="project-showcase-desc">
+              獨立純前端財務分析工具（HTML/CSS/JS + Chart.js），提供固定成本、平均售價、單位變動成本與月接案量四項即時滑桿，自動繪製損益交叉圖並生成 AI 企管決策建議。
+            </p>
+          </div>
+          <div>
+            <div class="project-showcase-tags">
+              <span class="floating-skill-pill">Chart.js 損益交叉圖</span>
+              <span class="floating-skill-pill">KPI 即時試算</span>
+              <span class="floating-skill-pill">AI 決策建議</span>
+            </div>
+            <a href="calculator.html" class="project-showcase-btn" style="margin-top: 14px;">
+              📊 開啟水電工程行財務儀表板
+            </a>
+          </div>
+        </article>
       </div>
     </section>
 
