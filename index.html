@@ -1,4 +1,4 @@
-﻿﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
@@ -1291,6 +1291,7 @@
         <li><a href="#skills" class="nav-pill" data-target="skills">專業技能</a></li>
         <li><a href="#education" class="nav-pill" data-target="education">學歷背景</a></li>
         <li><a href="#projects" class="nav-pill" data-target="projects">專案成果</a></li>
+        <li><a href="pitch.html" class="nav-pill" style="color: #fbbf24;">🎬 策略簡報</a></li>
       </ul>
 
       <div class="nav-actions">
@@ -1837,6 +1838,28 @@
             </div>
             <a href="dashboard.html" class="project-showcase-btn" style="margin-top: 14px;">
               📈 開啟企業財報多維度戰情室
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="project-showcase-card" style="border-color: rgba(255, 107, 0, 0.52); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), 0 0 18px rgba(255, 107, 0, 0.14);">
+          <div>
+            <span class="project-num-badge">專案四 · 策略簡報 Deck</span>
+            <h3 class="project-showcase-title">🎨 互動式商務策略提案網頁簡報 (Web Pitch Deck)</h3>
+            <p class="project-showcase-desc">
+              麥肯錫 / BCG 風格 6 頁全螢幕互動網頁簡報，延用台積電（2330）2024 Q1–2025 Q4 公開財報，整合結論先行 KPI 卡片、Chart.js 雙軸趨勢圖、SWOT 四象限診斷與三階段執行藍圖，支援鍵盤翻頁、全螢幕播放與 PDF 匯出。
+            </p>
+          </div>
+          <div>
+            <div class="project-showcase-tags">
+              <span class="floating-skill-pill">全螢幕簡報播放器</span>
+              <span class="floating-skill-pill">SWOT 策略診斷</span>
+              <span class="floating-skill-pill">Chart.js 互動圖表</span>
+              <span class="floating-skill-pill">可匯出 PDF</span>
+            </div>
+            <a href="pitch.html" class="project-showcase-btn" style="margin-top: 14px;">
+              ▶ 進入全螢幕簡報
             </a>
           </div>
         </article>
@@ -2758,6 +2781,7 @@
 
   <!-- 快捷提問 Chips -->
   <div class="ai-quick-dock" id="aiQuickDock">
+    <div class="ai-chip" onclick="handleQuickAsk('互動式商務策略提案簡報')">🎬 策略提案簡報</div>
     <div class="ai-chip" onclick="handleQuickAsk('榮信現場工程經歷')">🏗️ 榮信現場高空專案</div>
     <div class="ai-chip" onclick="handleQuickAsk('上銀科技精密組裝')">⚙️ 上銀精密製造歷練</div>
     <div class="ai-chip" onclick="handleQuickAsk('水電機電產業分析')">⚡ 水電趨勢與區塊鏈</div>
@@ -2785,6 +2809,23 @@
 
   // 專案知識庫與導航跳轉設定
   const PROJECT_KNOWLEDGE_BASE = [
+    {
+      id: "pitch-deck",
+      keywords: ["簡報", "提案", "策略", "策略簡報", "商務", "pitch", "deck", "pitch deck", "swot", "台積電", "2330", "麥肯錫", "bcg", "投影片", "專案", "財報"],
+      title: "互動式商務策略提案網頁簡報 (Web Pitch Deck)",
+      targetId: "pitch.html",
+      replyHtml: `
+        <strong>【互動式商務策略提案網頁簡報 (pitch.html)】</strong><br>
+        以頂尖管顧（麥肯錫 / BCG 風格）打造的 <strong>6 頁全螢幕互動式網頁簡報</strong>：
+        <ul class="ai-bullet-list">
+          <li><strong>分析標的：</strong>延用財報戰情室之<strong>台積電（2330）</strong>2024 Q1–2025 Q4 公開財報數據。</li>
+          <li><strong>核心架構：</strong>結論先行 KPI 卡片、Chart.js 雙軸趨勢圖、SWOT 四象限診斷與 Q1 ➔ Q2-Q3 ➔ Q4 三階段 KPI 藍圖。</li>
+          <li><strong>播放器體驗：</strong>支援鍵盤 ←/→ 與空白鍵翻頁、手機滑動、全螢幕播放與一鍵列印匯出 PDF。</li>
+        </ul>
+      `,
+      btnText: "▶ 立即進入全螢幕策略簡報 (pitch.html)",
+      btnUrl: "pitch.html"
+    },
     {
       id: "rx-project",
       keywords: ["榮信", "榮信企業社", "現場工程", "高空", "高空作業", "施作", "剪刀式", "自走式", "配管", "工地"],
@@ -3087,8 +3128,8 @@
   function handleProjectJump(targetId, evt) {
     if (!targetId) return;
 
-    // 若點擊電話等外部協定則直接允許
-    if (targetId.startsWith('tel:') || targetId.startsWith('mailto:')) {
+    // 若點擊電話、郵件、外部連結或其他 HTML 頁面則直接導向
+    if (targetId.startsWith('tel:') || targetId.startsWith('mailto:') || targetId.startsWith('http') || targetId.endsWith('.html')) {
       return;
     }
 

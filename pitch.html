@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台積電 (2330) 商務策略提案簡報 | 互動式 Web Pitch Deck</title>
+  <meta name="description" content="陳弘明（萬能科大企管系）互動式商務策略提案簡報：以台積電 (2330) 2024 Q1–2025 Q4 公開財報資訊為商業分析範例，採麥肯錫 / BCG 結構化簡報風格與模組化架構。">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      /* Matches index.html Black & Orange Industrial Tech Theme + Consulting Hierarchy */
+      --bg-base: #070709;
+      --bg-elevated: #0f1016;
+      --card-bg: rgba(20, 21, 28, 0.88);
+      --card-border: rgba(255, 107, 0, 0.22);
+      --card-border-subtle: rgba(148, 163, 184, 0.16);
+
+      --accent: #ff6b00;
+      --accent-amber: #f59e0b;
+      --accent-deep: #ea580c;
+      --accent-soft: rgba(255, 107, 0, 0.12);
+
+      --blue: #38bdf8;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --violet: #a78bfa;
+
+      --text-white: #ffffff;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "SF Pro Display", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      --header-h: 60px;
+      --footer-h: 58px;
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 65% 50% at 15% 10%, rgba(255, 107, 0, 0.12), transparent 65%),
+        radial-gradient(ellipse 55% 45% at 88% 85%, rgba(245, 158, 11, 0.08), transparent 65%),
+        radial-gradient(ellipse 40% 35% at 70% 15%, rgba(56, 189, 248, 0.05), transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Progress Bar */
+    .top-progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.07);
+      z-index: 200;
+    }
+    .top-progress-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-amber));
+      box-shadow: 0 0 12px rgba(255, 107, 0, 0.7);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Top Chrome Bar */
+    .deck-header {
+      position: fixed;
+      top: 3px;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(7, 7, 9, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 150;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
+      flex-shrink: 0;
+    }
+    .header-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .header-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-white);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .page-counter {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 4px 11px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .ctrl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      font-size: 0.78rem;
+      font-weight: 600;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .ctrl-btn:hover {
+      background: rgba(255, 107, 0, 0.16);
+      border-color: rgba(255, 107, 0, 0.5);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+    .ctrl-btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(255, 107, 0, 0.32);
+    }
+    .ctrl-btn.primary:hover {
+      box-shadow: 0 6px 20px rgba(255, 107, 0, 0.5);
+    }
+
+    /* Slide Stage */
+    .deck-stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100vh;
+      padding-top: calc(var(--header-h) + 3px);
+      padding-bottom: var(--footer-h);
+      overflow: hidden;
+    }
+
+    .slide {
+      position: absolute;
+      inset: calc(var(--header-h) + 3px) 0 var(--footer-h) 0;
+      padding: 26px clamp(20px, 4vw, 60px) 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateX(36px) scale(0.985);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.42s;
+      overflow-y: auto;
+    }
+    .slide.prev {
+      transform: translateX(-36px) scale(0.985);
+    }
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateX(0) scale(1);
+    }
+
+    .slide-inner {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+      min-height: 0;
+    }
+
+    /* Slide Typography (McKinsey Action Title Style) */
+    .slide-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+    }
+    .slide-eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-amber));
+      border-radius: 2px;
+    }
+    .action-title {
+      font-size: clamp(1.38rem, 2.5vw, 2.15rem);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text-white);
+      letter-spacing: -0.015em;
+    }
+    .action-title .hl {
+      color: var(--accent-amber);
+    }
+    .slide-lead {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 920px;
+    }
+
+    /* Slide Citation Footer */
+    .citation-bar {
+      width: 100%;
+      max-width: 1260px;
+      margin: 10px auto 0;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-size: 0.73rem;
+      color: var(--text-dim);
+      flex-shrink: 0;
+    }
+    .citation-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+    }
+    .citation-links a {
+      color: var(--accent-amber);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(245, 158, 11, 0.45);
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .citation-links a:hover {
+      color: #fff;
+      border-bottom-color: #fff;
+    }
+
+    /* Disclaimer Badge */
+    .disclaimer-box {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: rgba(255, 107, 0, 0.09);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      color: #fde68a;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    /* Slide 1: Cover */
+    .cover-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .cover-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 107, 0, 0.14);
+      border: 1px solid rgba(255, 107, 0, 0.4);
+      color: #fdba74;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      width: fit-content;
+    }
+    .cover-title {
+      font-size: clamp(2rem, 4.1vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #fff;
+    }
+    .cover-title span {
+      background: linear-gradient(120deg, #ff6b00, #fbbf24);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .cover-sub {
+      font-size: clamp(0.96rem, 1.4vw, 1.12rem);
+      color: #cbd5e1;
+      line-height: 1.65;
+      max-width: 660px;
+    }
+    .cover-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      padding-top: 8px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+    .cover-meta-row strong {
+      color: var(--text-white);
+    }
+    .cover-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .cover-panel-title {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+    }
+    .cover-stat {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .cover-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .cover-stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+    .cover-stat-val.up {
+      color: var(--emerald);
+    }
+
+    /* Slide 2: Executive Summary KPIs */
+    .kpi-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .kpi-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-amber));
+    }
+    .kpi-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+    .kpi-card.blue::before { background: linear-gradient(90deg, #0ea5e9, #38bdf8); }
+    .kpi-card.emerald::before { background: linear-gradient(90deg, #10b981, #34d399); }
+    .kpi-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+    }
+    .kpi-value {
+      font-size: clamp(2rem, 3.3vw, 2.85rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-delta {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      padding: 4px 10px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+    .kpi-desc {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+      margin-top: 4px;
+    }
+
+    .exec-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .pillar-box {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--card-border-subtle);
+    }
+    .pillar-box h4 {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+      margin-bottom: 6px;
+    }
+    .pillar-box p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    /* Slide 3: Chart + Insights */
+    .chart-layout {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 20px;
+      align-items: stretch;
+      min-height: 0;
+    }
+    .chart-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border-subtle);
+      border-radius: 20px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 330px;
+    }
+    .chart-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .chart-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+    }
+    .filter-pill {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-pill.active, .filter-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-amber);
+    }
+    .chart-canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 250px;
+      width: 100%;
+    }
+
+    .insights-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+    .insight-item {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border-subtle);
+      border-left: 3px solid var(--accent);
+      border-radius: 14px;
+      padding: 15px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+    }
+    .insight-item.blue { border-left-color: var(--blue); }
+    .insight-item.emerald { border-left-color: var(--emerald); }
+    .insight-num {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+    }
+    .insight-item.blue .insight-num { color: var(--blue); }
+    .insight-item.emerald .insight-num { color: var(--emerald); }
+    .insight-item h4 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .insight-item p {
+      font-size: 0.81rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    /* Slide 4: SWOT Matrix */
+    .swot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .swot-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border-subtle);
+      border-radius: 18px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+    .swot-card::after {
+      content: attr(data-letter);
+      position: absolute;
+      right: 16px;
+      top: 4px;
+      font-size: 4rem;
+      font-weight: 900;
+      opacity: 0.06;
+      pointer-events: none;
+      line-height: 1;
+    }
+    .swot-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .swot-tag {
+      padding: 3px 10px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+    .swot-s .swot-tag { background: rgba(52, 211, 153, 0.16); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.35); }
+    .swot-w .swot-tag { background: rgba(251, 113, 133, 0.16); color: var(--rose); border: 1px solid rgba(251, 113, 133, 0.35); }
+    .swot-o .swot-tag { background: rgba(56, 189, 248, 0.16); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.35); }
+    .swot-t .swot-tag { background: rgba(245, 158, 11, 0.16); color: var(--accent-amber); border: 1px solid rgba(245, 158, 11, 0.35); }
+    .swot-head h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .swot-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .swot-list li {
+      padding-left: 14px;
+      position: relative;
+    }
+    .swot-list li::before {
+      content: "▪";
+      position: absolute;
+      left: 0;
+      color: var(--accent-amber);
+    }
+
+    /* Slide 5: Strategy Action Timeline */
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      position: relative;
+    }
+    .phase-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border-subtle);
+      border-radius: 20px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      position: relative;
+    }
+    .phase-card.highlight {
+      border-color: rgba(255, 107, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(255, 107, 0, 0.08);
+    }
+    .phase-badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .phase-time {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+      color: #fff;
+      letter-spacing: 0.04em;
+    }
+    .phase-step {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+    .phase-card h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.35;
+    }
+    .phase-actions {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+    .phase-actions li {
+      padding-left: 16px;
+      position: relative;
+    }
+    .phase-actions li::before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: var(--accent-amber);
+      font-weight: 800;
+    }
+    .phase-kpi {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(52, 211, 153, 0.09);
+      border: 1px solid rgba(52, 211, 153, 0.25);
+    }
+    .phase-kpi-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .phase-kpi-text {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* Slide 6: Summary & References */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .value-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .value-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border-subtle);
+      border-radius: 16px;
+      padding: 16px 18px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .value-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(255, 107, 0, 0.3);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .value-card h4 {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+    .value-card p {
+      font-size: 0.82rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .refs-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .refs-card h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .ref-link-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+    .ref-link-item:hover {
+      background: rgba(255, 107, 0, 0.14);
+      border-color: rgba(255, 107, 0, 0.45);
+      transform: translateX(3px);
+    }
+    .ref-link-name {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--accent-amber);
+    }
+    .ref-link-url {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      word-break: break-all;
+    }
+    .closing-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    /* Bottom Controls Bar */
+    .deck-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--footer-h);
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 7, 9, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      z-index: 150;
+    }
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .slide-dots {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot-btn {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.22);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      padding: 0;
+    }
+    .dot-btn.active {
+      width: 28px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-amber));
+      box-shadow: 0 0 10px rgba(255, 107, 0, 0.6);
+    }
+    .kbd-hint {
+      font-size: 0.74rem;
+      color: var(--text-dim);
+    }
+    .kbd-hint kbd {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-family: inherit;
+      color: #cbd5e1;
+      font-size: 0.7rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .cover-layout,
+      .chart-layout,
+      .summary-grid,
+      .kpi-grid-3,
+      .exec-pillars,
+      .timeline-track {
+        grid-template-columns: 1fr;
+      }
+      .swot-grid {
+        grid-template-columns: 1fr;
+      }
+      .slide-inner {
+        justify-content: flex-start;
+        padding-bottom: 16px;
+      }
+      .chart-card {
+        min-height: 290px;
+      }
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .deck-header {
+        padding: 0 12px;
+      }
+      .header-sub,
+      .btn-text-hide-sm {
+        display: none;
+      }
+      .ctrl-btn {
+        padding: 6px 10px;
+        font-size: 0.75rem;
+      }
+      .slide {
+        padding: 18px 14px 16px;
+      }
+      .deck-footer {
+        padding: 0 12px;
+      }
+    }
+
+    /* Print / Export PDF */
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 8mm;
+      }
+      html, body {
+        height: auto !important;
+        overflow: visible !important;
+        background: #0b0c10 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .top-progress-track,
+      .deck-header,
+      .deck-footer,
+      .filter-pills {
+        display: none !important;
+      }
+      .deck-stage {
+        height: auto !important;
+        padding: 0 !important;
+        overflow: visible !important;
+      }
+      .slide {
+        position: relative !important;
+        inset: auto !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        min-height: 188mm !important;
+        padding: 14px 20px !important;
+      }
+      .slide:last-child {
+        page-break-after: auto !important;
+        break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Progress Bar -->
+  <div class="top-progress-track">
+    <div class="top-progress-fill" id="progressFill"></div>
+  </div>
+
+  <!-- Top Navigation Chrome -->
+  <header class="deck-header">
+    <div class="header-left">
+      <div class="brand-mark">BC</div>
+      <div class="header-meta">
+        <div class="header-title" id="headerTitle">台積電 (2330) 商務策略提案簡報</div>
+        <div class="header-sub">EXECUTIVE STRATEGY PITCH DECK · 模組化互動簡報</div>
+      </div>
+      <span class="page-counter" id="pageCounter">01 / 06</span>
+    </div>
+
+    <div class="header-actions">
+      <a href="index.html" class="ctrl-btn" title="返回個人首頁">
+        🏠 <span class="btn-text-hide-sm">返回個人首頁</span>
+      </a>
+      <button type="button" class="ctrl-btn" id="fullscreenBtn" title="全螢幕播放 (F)">
+        ⛶ <span class="btn-text-hide-sm" id="fullscreenLabel">全螢幕播放</span>
+      </button>
+      <button type="button" class="ctrl-btn primary" onclick="window.print()" title="列印或匯出為 PDF">
+        📄 <span class="btn-text-hide-sm">列印 / 匯出 PDF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Slide Stage -->
+  <main class="deck-stage" id="deckStage">
+
+    <!-- SLIDE 1: Cover -->
+    <section class="slide active" data-slide="1">
+      <div class="slide-inner">
+        <div class="cover-layout">
+          <div style="display:flex; flex-direction:column; gap:18px;">
+            <span class="cover-badge">STRATEGIC PROPOSAL · 2026 EXECUTIVE DECK</span>
+            <h1 class="cover-title">
+              <span>台積電 (2330)</span><br>
+              高成長動能延續與<br>全球製造韌性策略提案
+            </h1>
+            <p class="cover-sub">
+              以 2024 Q1 – 2025 Q4 近 8 季公開合併財報為實證基準，採用麥肯錫 / BCG 結構化分析框架，拆解獲利結構躍升驅動因子，提出 2026–2027 可量化之三階段行動藍圖。
+            </p>
+            <div class="cover-meta-row">
+              <span>簡報者：<strong>陳弘明（萬能科大企管系）</strong></span>
+              <span>簡報日期：<strong>2026 年 12 月 28 日</strong></span>
+              <span>分析期間：<strong>2024 Q1 – 2025 Q4</strong></span>
+            </div>
+            <div class="disclaimer-box" id="disclaimerTop"></div>
+          </div>
+
+          <aside class="cover-panel">
+            <div class="cover-panel-title">Executive Snapshot · 核心數據預覽</div>
+            <div class="cover-stat">
+              <span class="cover-stat-label">2025 全年合併營收</span>
+              <span class="cover-stat-val">3.81 兆</span>
+            </div>
+            <div class="cover-stat">
+              <span class="cover-stat-label">營收年增率 (YoY)</span>
+              <span class="cover-stat-val up">+31.61%</span>
+            </div>
+            <div class="cover-stat">
+              <span class="cover-stat-label">2025 Q4 單季毛利率</span>
+              <span class="cover-stat-val up">62.33%</span>
+            </div>
+            <div class="cover-stat">
+              <span class="cover-stat-label">2025 稅後淨利 YoY</span>
+              <span class="cover-stat-val up">+46.31%</span>
+            </div>
+            <a href="dashboard.html" class="ctrl-btn" style="justify-content:center; margin-top:4px;">
+              📈 前往互動財報戰情室 (dashboard.html)
+            </a>
+          </aside>
+        </div>
+      </div>
+      <div class="citation-bar">
+        <span>資料基準：台積電 (2330) 2024 Q1–2025 Q4 公開合併財務報表（新台幣百萬元）</span>
+        <div class="citation-links" data-citations></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Executive Summary -->
+    <section class="slide" data-slide="2">
+      <div class="slide-inner">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <span class="slide-eyebrow">02 · Executive Summary 結論先行</span>
+          <h2 class="action-title">
+            營收規模突破 <span class="hl">3.81 兆元</span>、毛利率攀升至 <span class="hl">62.33%</span>，AI 結構性需求已轉化為高現金流護城河
+          </h2>
+          <p class="slide-lead">
+            2025 年不僅是規模擴張年，更是獲利品質全面升級的關鍵拐點。稅後淨利年增幅度 (+46.31%) 顯著領先營收年增 (+31.61%)，顯示營運槓桿與先進製程定價權同步兌現。
+          </p>
+        </div>
+
+        <div class="kpi-grid-3">
+          <div class="kpi-card">
+            <span class="kpi-label">2025 全年合併營收（NT$ 百萬元）</span>
+            <div class="kpi-value">3,809,054</div>
+            <span class="kpi-delta">▲ YoY +31.61%（vs. 2024）</span>
+            <p class="kpi-desc">
+              2025 Q4 單季營收達 <strong>1,046,090 百萬元</strong>，正式跨越單季兆元門檻，較 2024 Q1 累計成長 <strong>+76.51%</strong>。
+            </p>
+          </div>
+
+          <div class="kpi-card blue">
+            <span class="kpi-label">2025 全年平均毛利率</span>
+            <div class="kpi-value">59.89%</div>
+            <span class="kpi-delta">▲ +3.77 pp（vs. 56.12%）</span>
+            <p class="kpi-desc">
+              毛利率連續擴張，2025 Q4 創下 <strong>62.33%</strong> 新高，較 2024 Q1 (53.07%) 大幅拉升 <strong>+9.26 個百分點</strong>。
+            </p>
+          </div>
+
+          <div class="kpi-card emerald">
+            <span class="kpi-label">2025 全年稅後淨利（NT$ 百萬元）</span>
+            <div class="kpi-value">1,715,396</div>
+            <span class="kpi-delta">▲ YoY +46.31%（淨利率 45.0%）</span>
+            <p class="kpi-desc">
+              2025 Q4 營益率達 <strong>54.00%</strong>，單季淨利突破 5,054 億元，為後續資本支出與全球據點佈局提供充沛自由現金流。
+            </p>
+          </div>
+        </div>
+
+        <div class="exec-pillars">
+          <div class="pillar-box">
+            <h4>① 現況判斷 (Situation)</h4>
+            <p>先進製程與高效能運算 (HPC/AI) 帶動量價齊揚，單季營收跨入兆元級距，營運槓桿明顯放大。</p>
+          </div>
+          <div class="pillar-box">
+            <h4>② 核心挑戰 (Complication)</h4>
+            <p>海外廠區初期折舊攤提、先進封裝產能瓶頸及地緣政治與能源成本，將考驗未來 4–8 季毛利率守穩能力。</p>
+          </div>
+          <div class="pillar-box">
+            <h4>③ 策略主張 (Resolution)</h4>
+            <p>以「良率精進、先進封裝擴產、價值導向定價」三軸並進，目標將高毛利區間制度化維持於 58%–62%+。</p>
+          </div>
+        </div>
+      </div>
+      <div class="citation-bar">
+        <span>註：全年數字由 2024 Q1–2025 Q4 季報加總計算，與 <a href="dashboard.html" style="color:#f59e0b;text-decoration:none;">dashboard.html</a> 完全同步。</span>
+        <div class="citation-links" data-citations></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Financial Performance & Interactive Chart -->
+    <section class="slide" data-slide="3">
+      <div class="slide-inner">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span class="slide-eyebrow">03 · Financial Trend 財務表現與趨勢洞察</span>
+          <h2 class="action-title">
+            近 8 季呈現「<span class="hl">量增價穩、獲利率階梯式上移</span>」之強勁雙軸走勢
+          </h2>
+        </div>
+
+        <div class="chart-layout">
+          <div class="chart-card">
+            <div class="chart-toolbar">
+              <div class="chart-title">季度合併營收（百萬元）vs. 毛利率 / 營益率（%）</div>
+              <div class="filter-pills" role="group" aria-label="年度篩選">
+                <button type="button" class="filter-pill active" data-year="ALL">近 8 季全部</button>
+                <button type="button" class="filter-pill" data-year="2024">僅看 2024</button>
+                <button type="button" class="filter-pill" data-year="2025">僅看 2025</button>
+              </div>
+            </div>
+            <div class="chart-canvas-wrap">
+              <canvas id="financialChart"></canvas>
+            </div>
+          </div>
+
+          <div class="insights-stack">
+            <div class="insight-item">
+              <span class="insight-num">Insight 01 · 規模躍遷</span>
+              <h4>單季營收 8 季內成長 +76.5%</h4>
+              <p>從 2024 Q1 的 5,926 億元穩健攀升至 2025 Q4 的 1 兆 461 億元；即使 2025 Q1 逢傳統淡季仍達 8,393 億元，淡季不淡特徵顯著。</p>
+            </div>
+            <div class="insight-item blue">
+              <span class="insight-num">Insight 02 · 毛利跳升</span>
+              <h4>高階產品組合推動毛利率 +9.26 pp</h4>
+              <p>2024 Q3 起毛利率跨過 57.8% 分水嶺，2025 Q4 進一步攻抵 62.33%，驗證稼動率拉升與先進製程定價權具高度韌性。</p>
+            </div>
+            <div class="insight-item emerald">
+              <span class="insight-num">Insight 03 · 營運槓桿</span>
+              <h4>營益率由 42.02% 擴張至 54.00%</h4>
+              <p>營業費用率隨營收規模擴大而被有效稀釋，營益率與毛利率間距維持約 8–11 pp，展現頂尖製程管理與費用紀律。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="citation-bar">
+        <span>資料來源：公開財報彙整（單位：新台幣百萬元 / %）</span>
+        <div class="citation-links" data-citations></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: SWOT Diagnosis -->
+    <section class="slide" data-slide="4">
+      <div class="slide-inner">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span class="slide-eyebrow">04 · Strategic Diagnosis SWOT 商業機會診斷</span>
+          <h2 class="action-title">
+            技術與現金流構築強大優勢，關鍵戰場在於<span class="hl">先進封裝供給、海外成本管理與地緣風險對沖</span>
+          </h2>
+        </div>
+
+        <div class="swot-grid">
+          <div class="swot-card swot-s" data-letter="S">
+            <div class="swot-head">
+              <span class="swot-tag">STRENGTHS 優勢</span>
+              <h3>領先製程 × 高毛利現金流</h3>
+            </div>
+            <ul class="swot-list">
+              <li>先進製程全球市占具壓倒性領先，2025 Q4 毛利率高達 <strong>62.33%</strong>，具備強大定價權。</li>
+              <li>2025 全年淨利達 <strong>1.72 兆元</strong>，可獨立支應高額資本支出與研發投入。</li>
+              <li>純晶圓代工模式「不與客戶競爭」，形成深厚的全球頂級客戶信任生態系。</li>
+            </ul>
+          </div>
+
+          <div class="swot-card swot-w" data-letter="W">
+            <div class="swot-head">
+              <span class="swot-tag">WEAKNESSES 劣勢</span>
+              <h3>重資產折舊與區域集中壓力</h3>
+            </div>
+            <ul class="swot-list">
+              <li>極高資本密集度，若全球需求循環反轉，產能利用率與折舊費用將形成雙重壓力。</li>
+              <li>海外新廠初期學習曲線、人力與建廠成本高於台灣本土，短期易稀釋整體毛利率。</li>
+              <li>高階產能目前仍高度集中於台灣，單一區域電力與水資源調度敏感度較高。</li>
+            </ul>
+          </div>
+
+          <div class="swot-card swot-o" data-letter="O">
+            <div class="swot-head">
+              <span class="swot-tag">OPPORTUNITIES 機會</span>
+              <h3>AI 基礎建設與先進封裝爆發</h3>
+            </div>
+            <ul class="swot-list">
+              <li>雲端 CSP 自研晶片、AI 推論與邊緣運算擴散，推升未來 3–5 年先進製程長線需求。</li>
+              <li>CoWoS / 3DFabric 等先進封裝供不應求，具備延伸高毛利「系統級代工」價值空間。</li>
+              <li>次世代節點 (N2 / A16) 與矽光子技術商業化，持續擴大與同業的效能與功耗差距。</li>
+            </ul>
+          </div>
+
+          <div class="swot-card swot-t" data-letter="T">
+            <div class="swot-head">
+              <span class="swot-tag">THREATS 威脅</span>
+              <h3>地緣政治、關稅與能耗挑戰</h3>
+            </div>
+            <ul class="swot-list">
+              <li>國際關稅壁壘與出口管制政策變動，可能增加全球供應鏈協調與合規成本。</li>
+              <li>台灣及海外綠電供給與碳費政策趨嚴，對高耗能製程形成長期營運成本壓力。</li>
+              <li>國際大廠積極爭取各國政府補貼擴建晶圓廠，可能於中成熟節點引發價格競爭。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="citation-bar">
+        <span>分析架構：麥肯錫 / BCG 內外部能力診斷矩陣（搭配公開財報實證數據）</span>
+        <div class="citation-links" data-citations></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: 3-Phase Strategy Action Plan -->
+    <section class="slide" data-slide="5">
+      <div class="slide-inner">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span class="slide-eyebrow">05 · Action Roadmap 具體策略行動方案</span>
+          <h2 class="action-title">
+            透過「<span class="hl">Q1 穩毛利 ➔ Q2-Q3 擴瓶頸 ➔ Q4 鎖價值</span>」三階段節奏落地執行
+          </h2>
+          <p class="slide-lead">
+            每階段均綁定可追蹤之量化 KPI 與資源配置優先序，將財務優勢轉化為可持續的競爭壁壘。
+          </p>
+        </div>
+
+        <div class="timeline-track">
+          <div class="phase-card">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="phase-badge-row">
+                <span class="phase-time">Q1 · 穩固根基</span>
+                <span class="phase-step">PHASE 01</span>
+              </div>
+              <h3>良率優化與海外初期成本收斂</h3>
+              <ul class="phase-actions">
+                <li>導入 AI 機台參數即時調校與異常預警，縮短海外新廠爬坡學習曲線。</li>
+                <li>建立關鍵耗材與特用化學品區域化第二供應商機制，降低單點斷鏈風險。</li>
+                <li>強化季度能源效率盤點與離峰用電排程，緩衝電價與碳成本波動。</li>
+              </ul>
+            </div>
+            <div class="phase-kpi">
+              <div class="phase-kpi-label">明確 KPI 目標</div>
+              <div class="phase-kpi-text">海外新廠良率季增 ≥ 3% · 單季毛利率守穩 ≥ 59%</div>
+            </div>
+          </div>
+
+          <div class="phase-card highlight">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="phase-badge-row">
+                <span class="phase-time">Q2 – Q3 · 產能突破</span>
+                <span class="phase-step">PHASE 02</span>
+              </div>
+              <h3>先進封裝倍增與模組化擴廠</h3>
+              <ul class="phase-actions">
+                <li>優先配置資本支出予先進封裝瓶頸站點，緩解 AI 客戶交期壓力。</li>
+                <li>推動標準化無塵室與廠務機電模組施工，縮短新產線建置週期與工安風險。</li>
+                <li>擴大與 OSAT 合作夥伴的外包協同，彈性承接尖峰訂單需求。</li>
+              </ul>
+            </div>
+            <div class="phase-kpi">
+              <div class="phase-kpi-label">明確 KPI 目標</div>
+              <div class="phase-kpi-text">先進封裝月產能年增 ≥ 40% · 建廠準時率 ≥ 95%</div>
+            </div>
+          </div>
+
+          <div class="phase-card">
+            <div style="display:flex; flex-direction:column; gap:12px;">
+              <div class="phase-badge-row">
+                <span class="phase-time">Q4 · 價值鎖定</span>
+                <span class="phase-step">PHASE 03</span>
+              </div>
+              <h3>價值導向定價與生態系綁定</h3>
+              <ul class="phase-actions">
+                <li>針對高算力與異質整合專案簽署跨年度產能承諾合約 (LTA)，平抑景氣波動。</li>
+                <li>加速次世代節點早期客戶共同設計 (Co-optimization)，提前鎖定未來 3 年營收能見度。</li>
+                <li>對外揭露綠電覆蓋率與碳足跡追溯數據，鞏固國際品牌客戶 ESG 首選地位。</li>
+              </ul>
+            </div>
+            <div class="phase-kpi">
+              <div class="phase-kpi-label">明確 KPI 目標</div>
+              <div class="phase-kpi-text">全年營益率維持 ≥ 50% · LTA 長約涵蓋率 ≥ 60%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="citation-bar">
+        <span>執行原則：採滾動式季度檢討，並可透過戰情室匯入最新季報 CSV/XLSX 即時追蹤偏差。</span>
+        <div class="citation-links" data-citations></div>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Summary & References -->
+    <section class="slide" data-slide="6">
+      <div class="slide-inner">
+        <div style="display:flex; flex-direction:column; gap:6px;">
+          <span class="slide-eyebrow">06 · Summary & References 總結與參考資料出處</span>
+          <h2 class="action-title">
+            以數據驅動策略決策，將<span class="hl">高毛利財務動能</span>轉化為長期全球競爭優勢
+          </h2>
+        </div>
+
+        <div class="summary-grid">
+          <div class="value-stack">
+            <div class="value-card">
+              <div class="value-icon">📊</div>
+              <div>
+                <h4>財報實證 × 視覺化說故事</h4>
+                <p>從 2024 Q1–2025 Q4 近 8 季公開數據出發，將複雜報表轉化為直覺 KPI 與雙軸互動圖表，落實「結論先行」的顧問溝通標準。</p>
+              </div>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">🧭</div>
+              <div>
+                <h4>結構化診斷 × 可落地 KPI</h4>
+                <p>串聯 SWOT 診斷與 Q1 ➔ Q2-Q3 ➔ Q4 三階段執行藍圖，讓每項策略建議都對應明確的成本、產能與獲利率目標。</p>
+              </div>
+            </div>
+            <div class="value-card">
+              <div class="value-icon">🧩</div>
+              <div>
+                <h4>模組化架構 × 跨企業即插即用</h4>
+                <p>本簡報資料層完全集中於單一設定物件，未來替換為任何上市櫃公司或自有企業之數據，即可快速生成專屬提案簡報。</p>
+              </div>
+            </div>
+            <div class="closing-links">
+              <a href="dashboard.html" class="ctrl-btn primary">📈 開啟財報多維度戰情室</a>
+              <a href="index.html" class="ctrl-btn">🏠 返回陳弘明個人首頁</a>
+            </div>
+          </div>
+
+          <aside class="refs-card">
+            <h3>📚 完整參考資料與公開資訊出處（可點擊開啟）</h3>
+            <a class="ref-link-item" href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">
+              <span class="ref-link-name">台灣證券交易所 · 公開資訊觀測站 (MOPS) ↗</span>
+              <span class="ref-link-url">https://mops.twse.com.tw/</span>
+            </a>
+            <a class="ref-link-item" id="refGoodinfo" href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=2330" target="_blank" rel="noopener noreferrer">
+              <span class="ref-link-name">Goodinfo! 台灣股市資訊網 · 季度損益表 (2330) ↗</span>
+              <span class="ref-link-url">https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&amp;STOCK_ID=2330</span>
+            </a>
+            <a class="ref-link-item" id="refStatementdog" href="https://statementdog.com/analysis/2330" target="_blank" rel="noopener noreferrer">
+              <span class="ref-link-name">財報狗財務分析 · 台積電 (2330) ↗</span>
+              <span class="ref-link-url">https://statementdog.com/analysis/2330</span>
+            </a>
+          </aside>
+        </div>
+
+        <div class="disclaimer-box" id="disclaimerBottom"></div>
+      </div>
+      <div class="citation-bar">
+        <span>© 2026 陳弘明（萬能科大企管系）· 互動式商務策略提案網頁簡報</span>
+        <div class="citation-links" data-citations></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Player Bar -->
+  <footer class="deck-footer">
+    <div class="nav-group">
+      <button type="button" class="ctrl-btn" id="prevBtn">← 上一頁</button>
+      <button type="button" class="ctrl-btn" id="nextBtn">下一頁 →</button>
+    </div>
+
+    <div class="slide-dots" id="slideDots" aria-label="投影片頁碼導覽"></div>
+
+    <div class="kbd-hint">
+      快捷鍵：<kbd>←</kbd> <kbd>→</kbd> 切換 · <kbd>Space</kbd> 下一頁 · <kbd>F</kbd> 全螢幕
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // Modular Pitch Configuration — Replace this object to reuse for any company
+    // =========================================================================
+    const PITCH_CONFIG = {
+      companyName: "台積電",
+      stockId: "2330",
+      presenter: "陳弘明",
+      department: "萬能科大企管系",
+      date: "2026-12-28",
+      quarters: [
+        { year: 2024, quarter: "Q1", revenue: 592644, grossMargin: 53.07, operatingMargin: 42.02 },
+        { year: 2024, quarter: "Q2", revenue: 673510, grossMargin: 53.17, operatingMargin: 42.55 },
+        { year: 2024, quarter: "Q3", revenue: 759692, grossMargin: 57.83, operatingMargin: 47.49 },
+        { year: 2024, quarter: "Q4", revenue: 868461, grossMargin: 59.00, operatingMargin: 49.02 },
+        { year: 2025, quarter: "Q1", revenue: 839254, grossMargin: 58.79, operatingMargin: 48.51 },
+        { year: 2025, quarter: "Q2", revenue: 933792, grossMargin: 58.62, operatingMargin: 49.63 },
+        { year: 2025, quarter: "Q3", revenue: 989918, grossMargin: 59.45, operatingMargin: 50.58 },
+        { year: 2025, quarter: "Q4", revenue: 1046090, grossMargin: 62.33, operatingMargin: 54.00 }
+      ]
+    };
+
+    const SOURCES = [
+      {
+        label: "公開資訊觀測站 (MOPS)",
+        url: "https://mops.twse.com.tw/"
+      },
+      {
+        label: `Goodinfo! (${PITCH_CONFIG.stockId})`,
+        url: `https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=${PITCH_CONFIG.stockId}`
+      },
+      {
+        label: `財報狗 (${PITCH_CONFIG.stockId})`,
+        url: `https://statementdog.com/analysis/${PITCH_CONFIG.stockId}`
+      }
+    ];
+
+    const DISCLAIMER_TEXT = `📌 本提案簡報以【${PITCH_CONFIG.companyName} (${PITCH_CONFIG.stockId})】公開財報資訊作為商業分析與作品集展示範例；採模組化架構設計，未來應用於自家企業提案時，僅需替換資料即可快速套用。`;
+
+    // Populate disclaimers & citation links on every slide
+    document.getElementById("disclaimerTop").textContent = DISCLAIMER_TEXT;
+    document.getElementById("disclaimerBottom").textContent = DISCLAIMER_TEXT;
+
+    const citationsHtml = "資料來源：" + SOURCES.map(
+      s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`
+    ).join(" · ");
+    document.querySelectorAll("[data-citations]").forEach(el => {
+      el.innerHTML = citationsHtml;
+    });
+
+    // Slide Navigation Engine
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    const totalSlides = slides.length;
+    let currentIndex = 0;
+
+    const progressFill = document.getElementById("progressFill");
+    const pageCounter = document.getElementById("pageCounter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const dotsWrap = document.getElementById("slideDots");
+
+    // Build indicator dots
+    slides.forEach((_, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "dot-btn" + (idx === 0 ? " active" : "");
+      dot.setAttribute("aria-label", `跳至第 ${idx + 1} 頁`);
+      dot.addEventListener("click", () => goToSlide(idx));
+      dotsWrap.appendChild(dot);
+    });
+    const dots = Array.from(dotsWrap.querySelectorAll(".dot-btn"));
+
+    function goToSlide(index) {
+      const target = Math.max(0, Math.min(totalSlides - 1, index));
+      if (target === currentIndex) return;
+      currentIndex = target;
+
+      slides.forEach((s, i) => {
+        s.classList.remove("active", "prev");
+        if (i === currentIndex) {
+          s.classList.add("active");
+          s.scrollTop = 0;
+        } else if (i < currentIndex) {
+          s.classList.add("prev");
+        }
+      });
+
+      dots.forEach((d, i) => d.classList.toggle("active", i === currentIndex));
+      const pct = ((currentIndex + 1) / totalSlides) * 100;
+      progressFill.style.width = `${pct}%`;
+      pageCounter.textContent = `${String(currentIndex + 1).padStart(2, "0")} / ${String(totalSlides).padStart(2, "0")}`;
+
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = currentIndex === totalSlides - 1;
+      prevBtn.style.opacity = currentIndex === 0 ? "0.45" : "1";
+      nextBtn.style.opacity = currentIndex === totalSlides - 1 ? "0.45" : "1";
+
+      // Resize chart cleanly when Slide 3 becomes visible
+      if (currentIndex === 2 && financialChart) {
+        setTimeout(() => financialChart.resize(), 120);
+      }
+    }
+
+    prevBtn.addEventListener("click", () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener("click", () => goToSlide(currentIndex + 1));
+
+    // Initial disabled state for Prev
+    prevBtn.disabled = true;
+    prevBtn.style.opacity = "0.45";
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.key === "ArrowRight" || e.key === "PageDown") {
+        e.preventDefault();
+        goToSlide(currentIndex + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        goToSlide(currentIndex - 1);
+      } else if (e.key === " ") {
+        e.preventDefault();
+        goToSlide(currentIndex + 1);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        goToSlide(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        goToSlide(totalSlides - 1);
+      } else if (e.key.toLowerCase() === "f") {
+        e.preventDefault();
+        toggleFullscreen();
+      }
+    });
+
+    // Touch Swipe Support for Mobile
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const stage = document.getElementById("deckStage");
+    stage.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].clientX;
+      touchStartY = e.changedTouches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener("touchend", (e) => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0) goToSlide(currentIndex + 1);
+        else goToSlide(currentIndex - 1);
+      }
+    }, { passive: true });
+
+    // Fullscreen API
+    const fullscreenBtn = document.getElementById("fullscreenBtn");
+    const fullscreenLabel = document.getElementById("fullscreenLabel");
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+    fullscreenBtn.addEventListener("click", toggleFullscreen);
+    document.addEventListener("fullscreenchange", () => {
+      fullscreenLabel.textContent = document.fullscreenElement ? "離開全螢幕" : "全螢幕播放";
+    });
+
+    // Chart.js Interactive Financial Chart (Slide 3)
+    let financialChart = null;
+    function renderFinancialChart(yearFilter = "ALL") {
+      const rows = PITCH_CONFIG.quarters.filter(
+        r => yearFilter === "ALL" || String(r.year) === String(yearFilter)
+      );
+      const labels = rows.map(r => `${r.year} ${r.quarter}`);
+      const revenues = rows.map(r => r.revenue);
+      const grossMargins = rows.map(r => r.grossMargin);
+      const opMargins = rows.map(r => r.operatingMargin);
+
+      const ctx = document.getElementById("financialChart").getContext("2d");
+      if (financialChart) financialChart.destroy();
+
+      financialChart = new Chart(ctx, {
+        data: {
+          labels,
+          datasets: [
+            {
+              type: "bar",
+              label: "合併營收 (百萬元)",
+              data: revenues,
+              yAxisID: "yRev",
+              backgroundColor: "rgba(255, 107, 0, 0.72)",
+              hoverBackgroundColor: "rgba(255, 122, 26, 0.95)",
+              borderRadius: 8,
+              borderSkipped: false,
+              barPercentage: 0.62,
+              order: 2
+            },
+            {
+              type: "line",
+              label: "毛利率 (%)",
+              data: grossMargins,
+              yAxisID: "yPct",
+              borderColor: "#38bdf8",
+              backgroundColor: "#38bdf8",
+              borderWidth: 3,
+              pointRadius: 4.5,
+              pointHoverRadius: 7,
+              tension: 0.32,
+              order: 1
+            },
+            {
+              type: "line",
+              label: "營益率 (%)",
+              data: opMargins,
+              yAxisID: "yPct",
+              borderColor: "#34d399",
+              backgroundColor: "#34d399",
+              borderWidth: 2.5,
+              borderDash: [5, 4],
+              pointRadius: 4,
+              pointHoverRadius: 6,
+              tension: 0.32,
+              order: 1
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: {
+              position: "top",
+              labels: {
+                color: "#e2e8f0",
+                usePointStyle: true,
+                padding: 16,
+                font: { size: 12, weight: "600" }
+              }
+            },
+            tooltip: {
+              backgroundColor: "rgba(15, 16, 22, 0.95)",
+              borderColor: "rgba(255, 107, 0, 0.45)",
+              borderWidth: 1,
+              titleColor: "#fff",
+              bodyColor: "#e2e8f0",
+              padding: 12,
+              callbacks: {
+                label(ctx) {
+                  const val = ctx.parsed.y;
+                  if (ctx.dataset.yAxisID === "yRev") {
+                    return ` ${ctx.dataset.label}: ${Number(val).toLocaleString("zh-TW")} 百萬元`;
+                  }
+                  return ` ${ctx.dataset.label}: ${val.toFixed(2)}%`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: "#cbd5e1", font: { size: 11, weight: "600" } }
+            },
+            yRev: {
+              position: "left",
+              beginAtZero: true,
+              grid: { color: "rgba(148, 163, 184, 0.12)" },
+              ticks: {
+                color: "#94a3b8",
+                font: { size: 11 },
+                callback: v => v === 0 ? "0" : (v >= 1000000 ? `${(v / 1000000).toFixed(1)}兆` : `${(v / 100).toLocaleString("zh-TW")}億`)
+              },
+              title: {
+                display: true,
+                text: "營收 (NT$ 百萬)",
+                color: "#94a3b8",
+                font: { size: 11 }
+              }
+            },
+            yPct: {
+              position: "right",
+              min: 35,
+              max: 68,
+              grid: { drawOnChartArea: false },
+              ticks: {
+                color: "#38bdf8",
+                font: { size: 11 },
+                callback: v => `${v}%`
+              },
+              title: {
+                display: true,
+                text: "獲利率 (%)",
+                color: "#38bdf8",
+                font: { size: 11 }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // Filter pills for chart
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderFinancialChart(btn.dataset.year);
+      });
+    });
+
+    // Boot chart
+    if (typeof Chart !== "undefined") {
+      renderFinancialChart("ALL");
+    }
+  </script>
+</body>
+</html>
